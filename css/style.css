@@ -1,31 +1,85 @@
-/* Put any custom CSS styles here.  */
-/* Be sure to delete the <style> tag in index.html if you want to use this stylesheet. */
-body {
-  margin: 0;
-  font-family: "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-    sans-serif;
-  min-height: 100vh;
+:root {
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  --line-height-sm: 1.125;
+  --line-height-base: 1.5;
+  --line-height-lg: 1.75;
+
+  --clr-neutral-600: #525252;
+  --clr-neutral-900: #171717;
+  --clr-white: #ffffff;
+
+  --clr-gray-100: #f9fAfB;
+  --clr-gray-200: #d2d6dB;
+
+  --clr-gradient: linear-gradient(to bottom right, var(--clr-gray-100) 20%, var(--clr-gray-200) 80%);
+
 }
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-.credits {
-  color: #777;
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  font-size: 11px;
-  text-align: center;
+body {
+  min-height: 100vh;
+  background-image: var(--clr-gradient);
+  font-family: "Noto Sans", sans-serif;
 }
 
-.credits a {
-  color: #000;
-  font-weight: bold;
+img {
+  width: 48px;
+  height: 48px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 8px;
+  width: 340px;
+  padding: 1.5rem;
+  margin-top: 200px;
+  margin-inline: auto;
+  background-color: var(--clr-white);
+  box-shadow: 1px 1px 5px var(--clr-gray-200);
+}
+
+.card .user {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.card .user div {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .user h2 {
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: var(--line-height-lg);
+}
+
+.card .user p {
+  font-size: var(--text-sm);
+  line-height: var(--line-height-sm);
+}
+
+.card p {
+  color: var(--clr-neutral-600);
+  font-size: var(--text-base);
+  line-height: var(--line-height-lg);
+  text-wrap: pretty;
+}
+
+@media screen and (max-width: 375px) {
+  body {
+    padding-inline: 1rem;
+  }
 }
